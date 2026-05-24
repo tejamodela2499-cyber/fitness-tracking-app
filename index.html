@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fitness Tracking App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Daily fitness</p>
+          <h1>Fitness Tracking App</h1>
+          <p class="subtitle">
+            Log steps, workouts, workout time, and calories burned. Track your
+            daily and weekly progress with a clear dashboard.
+          </p>
+        </div>
+        <button id="resetBtn" class="ghost" type="button">Reset Sample Data</button>
+      </section>
+
+      <section class="dashboard">
+        <article class="metric-card">
+          <p>Steps Today</p>
+          <strong id="todaySteps">0</strong>
+          <div class="progress-track">
+            <span id="stepsBar"></span>
+          </div>
+          <small>Goal: 10,000 steps</small>
+        </article>
+        <article class="metric-card">
+          <p>Workout Time</p>
+          <strong id="todayMinutes">0 min</strong>
+          <div class="progress-track">
+            <span id="minutesBar"></span>
+          </div>
+          <small>Goal: 60 minutes</small>
+        </article>
+        <article class="metric-card">
+          <p>Calories Burned</p>
+          <strong id="todayCalories">0</strong>
+          <div class="progress-track">
+            <span id="caloriesBar"></span>
+          </div>
+          <small>Goal: 500 calories</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Manual entry</p>
+              <h2>Log Fitness Activity</h2>
+            </div>
+          </div>
+
+          <form id="fitnessForm">
+            <label for="activityDate">Date</label>
+            <input id="activityDate" type="date" required />
+
+            <label for="exerciseType">Exercise Type</label>
+            <select id="exerciseType" required>
+              <option value="Walking">Walking</option>
+              <option value="Running">Running</option>
+              <option value="Cycling">Cycling</option>
+              <option value="Strength Training">Strength Training</option>
+              <option value="Yoga">Yoga</option>
+              <option value="Other Workout">Other Workout</option>
+            </select>
+
+            <div class="form-row">
+              <div>
+                <label for="stepsInput">Steps</label>
+                <input id="stepsInput" type="number" min="0" value="0" required />
+              </div>
+              <div>
+                <label for="minutesInput">Workout Time</label>
+                <input id="minutesInput" type="number" min="0" value="30" required />
+              </div>
+            </div>
+
+            <label for="caloriesInput">Calories Burned</label>
+            <input id="caloriesInput" type="number" min="0" value="150" required />
+
+            <button class="primary" type="submit">Add Activity</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Weekly summary</p>
+              <h2>Progress Chart</h2>
+            </div>
+          </div>
+          <div class="chart" id="weeklyChart" aria-label="Weekly progress chart"></div>
+          <div class="weekly-totals">
+            <span id="weeklySteps">0 steps</span>
+            <span id="weeklyMinutes">0 min</span>
+            <span id="weeklyCalories">0 cal</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Records</p>
+            <h2>Activity History</h2>
+          </div>
+          <p id="emptyState" class="empty-state" hidden>No activities logged yet.</p>
+        </div>
+        <div class="activity-list" id="activityList"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
